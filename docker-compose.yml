@@ -1,11 +1,11 @@
 version: "3.4"
 services:
   bee:
-    image: bee.swarm.public.dappnode.eth:2.8.2
+    image: bee.swarm.dnp.dappnode.eth:1.1.3
     build:
       context: bee
       args:
-        UPSTREAM_VERSION: v2.8.2
+        UPSTREAM_VERSION: v2.8.3
     ports:
       - "1634:1634"
       - "1635:1635"
@@ -28,7 +28,7 @@ services:
       EXTRA_OPTS: ""
     restart: unless-stopped
   dashboard:
-    image: dashboard.swarm.public.dappnode.eth:2.8.2
+    image: dashboard.swarm.dnp.dappnode.eth:1.1.3
     build:
       context: dashboard
     restart: unless-stopped

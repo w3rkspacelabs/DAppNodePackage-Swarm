@@ -2,19 +2,19 @@
 # Base image #
 ##############
 
-FROM debian:11-slim as base
+FROM debian:12-slim as base
 
 ARG TARGETARCH
 ARG UPSTREAM_VERSION
 
-# Get bee v2.8.2
+# Get bee v2.8.3
 ENV DOWNLOAD_URL https://github.com/ethersphere/bee/releases/download
 
-RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates wget; \
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates wget && \
   wget $DOWNLOAD_URL/$UPSTREAM_VERSION/bee-linux-${TARGETARCH:-amd64} -O /usr/local/bin/bee && \
   chmod +x /usr/local/bin/bee
 
-FROM debian:11-slim
+FROM debian:12-slim
 ENV DEBIAN_FRONTEND noninteractive
 
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates; \
